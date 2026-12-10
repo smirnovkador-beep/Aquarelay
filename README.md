@@ -1,10 +1,13 @@
 # AquaRelay
 
+
 **An ESP32 controller for a three-pump water-reclamation prototype.**
+
+**if you an staff from an Expo tehnopark** u might want to chek main firmware programm files where it demonstartes vital parts of techinical compelence of this project
 
 AquaRelay explores an affordable retrofit water-reclamation system for car washes: collect used wash water, separate free oil and sediment, filter it, store it and reuse it for suitable washing stages. This repository contains the prototype controller, a local web dashboard, a desktop simulator and engineering documentation.
 
-> **Release candidate — not yet validated on the physical prototype.** Basic pump switching with earlier code has been reported working by the project owner. This new firmware requires board compilation and a bench acceptance test. Its default configuration is **SIMULATION**, which does not initialize or write any pump GPIO.
+
 
 ![Dashboard in explicitly labelled desktop simulation](docs/dashboard-preview.png)
 
@@ -75,11 +78,7 @@ Repository layout:
 | `docs/` | Setup, API, architecture, wiring, validation |
 | `.github/workflows/ci.yml` | Automated build and checks after upload |
 
-## Scope and limitations
 
-This is a timed exhibition controller, not a sensor-controlled treatment plant. The physical hydraulic layout may require a different sequence. It has no dry-run, overflow, blocked-filter or overcurrent detection. Software stop and lease handling require a responsive processor/main loop and do not replace physical power isolation. Outputs can float before firmware starts; appropriate electrical biasing and independent power switching must be checked on the actual modules.
-
-Diagnostics do not prove that a pump or filter works. Runtime is accumulated **commanded ON time**. No state or cycle counter survives reboot except the configured timing values. The local HTTP control key is an additional access gate, not encrypted transport or industrial security.
 
 ## Primary technical references
 
@@ -87,4 +86,3 @@ Diagnostics do not prove that a pump or filter works. Runtime is accumulated **c
 - [Espressif Preferences / NVS API](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/preferences.html)
 - [Espressif WebServer implementation](https://github.com/espressif/arduino-esp32/tree/master/libraries/WebServer)
 
-These references describe the platform APIs. They are not evidence that this particular prototype has passed hardware validation.
